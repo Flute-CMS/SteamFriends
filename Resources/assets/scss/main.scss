@@ -1,115 +1,317 @@
-$module-prefix: 'steam-friends';
+.steam-friends {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
 
-.#{$module-prefix} {
-    &-container {
+    &__toolbar {
         display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm);
     }
 
-    &-list {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-        gap: 1rem;
+    &__search {
+        width: 180px;
 
-        @media (max-width: 768px) {
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        .input-wrapper {
+            margin: 0;
         }
 
         @media (max-width: 480px) {
-            grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
+            width: 100%;
+        }
+    }
+
+    &__group-header {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+        margin-bottom: var(--space-sm);
+    }
+
+    &__group-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--text-600);
+        flex-shrink: 0;
+
+        &--online {
+            background-color: var(--success);
+        }
+    }
+
+    &__group-label {
+        font-size: var(--p-small);
+        font-weight: 600;
+        color: var(--success);
+
+        &--muted {
+            color: var(--text-600);
+        }
+    }
+
+    &__group-count {
+        font-size: var(--small);
+        color: var(--text-600);
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__group-line {
+        flex: 1;
+        height: 1px;
+        background-color: var(--transp-05);
+        margin-left: var(--space-xs);
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-xs);
+
+        @media (max-width: 900px) {
+            grid-template-columns: repeat(2, 1fr);
         }
 
-        @media (max-width: 360px) {
+        @media (max-width: 480px) {
             grid-template-columns: 1fr;
         }
     }
 
-    &-card {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        padding: var(--space-sm);
-        border-radius: var(--border1);
-        background-color: var(--transp-05);
-        transition: var(--transition);
+    &__card {
+        @extend .blur-bg;
         position: relative;
-        text-decoration: none;
-        color: var(--text);
+        display: block;
+        border-radius: var(--border1);
+        overflow: hidden;
+        background-color: var(--blurred-background);
         border: 1px solid var(--transp-1);
-        gap: 1rem;
+        color: var(--text);
+        transition: border-color var(--transition), box-shadow var(--transition);
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            background: linear-gradient(
+                135deg,
+                color-mix(in srgb, var(--success) 6%, transparent) 0%,
+                transparent 60%
+            );
+            z-index: 0;
+        }
 
         &:hover {
-            background-color: var(--transp-2);
+            border-color: var(--transp-2);
+
+            &::before {
+                opacity: 1;
+            }
+        }
+
+        &--offline {
+            &::before {
+                display: none;
+            }
+
+            .steam-friends__avatar img {
+                opacity: 0.55;
+                filter: saturate(0.3);
+            }
+
+            .steam-friends__name {
+                color: var(--text-500);
+            }
+
+            &:hover .steam-friends__avatar img {
+                opacity: 0.8;
+                filter: saturate(0.6);
+            }
+
+            &:hover .steam-friends__name {
+                color: var(--text);
+            }
         }
     }
 
-    &-avatar {
-        width: 50px;
-        height: 50px;
+    &__card-inner {
+        position: relative;
+        padding: 14px;
+        z-index: 1;
+    }
+
+    &__card-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__avatar {
+        width: 40px;
+        height: 40px;
         border-radius: var(--border05);
         overflow: hidden;
         flex-shrink: 0;
         position: relative;
 
-        &::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background-color: var(--text-600);
-            border: 2px solid var(--background-950);
-            transition: background-color 0.2s ease, border-color 0.2s ease;
-        }
-
-        &--online::after {
-            background-color: var(--accent);
+        a {
+            display: block;
+            width: 100%;
+            height: 100%;
         }
 
         img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: opacity var(--transition), filter var(--transition);
+            border-radius: var(--border05);
+            box-shadow: 0 0 0 1px var(--transp-05);
+        }
+
+        &--online img {
+            box-shadow: 0 0 0 1px var(--transp-1);
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--text-700);
+            border: 2px solid var(--background);
+            transition: background-color var(--transition);
+            z-index: 1;
+        }
+
+        &--online::after {
+            background-color: var(--success);
         }
     }
 
-    &-info {
+    &__info {
         flex: 1;
-        overflow: hidden;
+        min-width: 0;
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        gap: 0.25rem;
+        gap: 2px;
     }
 
-    &-name {
+    &__name {
         font-weight: 600;
-        font-size: var(--p);
+        font-size: var(--p-small);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        width: 100%;
+        color: var(--text);
         line-height: 1.4;
+        text-decoration: none;
+        transition: color var(--transition);
+
+        &:hover {
+            text-decoration: underline;
+        }
     }
 
-    &-status {
+    &__status-text {
         font-size: var(--small);
-        color: var(--text-500);
-        line-height: 1.4;
+        color: var(--text-600);
+        line-height: 1.3;
+
+        &--online {
+            color: var(--success);
+            font-weight: 500;
+        }
     }
 
-    &-empty {
-        text-align: center;
-        padding: 2rem;
-        background-color: var(--background-950);
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+        opacity: 0;
+        transform: translateX(4px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+
+        .steam-friends__card:hover & {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    &__action-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
         border-radius: var(--border05);
+        background-color: var(--transp-05);
         color: var(--text-500);
-        font-size: var(--p-small);
-        border: 1px solid var(--background-900);
+        text-decoration: none;
+        transition: background-color var(--transition), color var(--transition);
+
+        svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        &:hover {
+            background-color: var(--transp-1);
+            color: var(--text);
+        }
+    }
+
+    &__card-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid var(--transp-05);
+    }
+
+    &__meta {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: var(--small);
+        color: var(--text-700);
+        font-variant-numeric: tabular-nums;
+
+        svg {
+            width: 11px;
+            height: 11px;
+            opacity: 0.5;
+        }
+    }
+
+    &__empty,
+    &__empty-search {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-xl) var(--space-md);
+        text-align: center;
+
+        svg {
+            width: 32px;
+            height: 32px;
+            color: var(--text-700);
+            margin-bottom: var(--space-sm);
+        }
+
+        p {
+            font-size: var(--p-small);
+            color: var(--text-600);
+            line-height: 1.5;
+        }
     }
 }

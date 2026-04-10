@@ -8,7 +8,7 @@ Module for displaying all friends (who are in Flute) through Steam.
 
 Download the latest release and install it via the Flute CMS admin panel.
 
-Current version: **1.0.2**
+Current version: **2.0.0**
 
 ## Authors
 

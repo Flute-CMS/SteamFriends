@@ -10,10 +10,11 @@ class SteamFriendsProvider extends ModuleServiceProvider
 {
     public array $extensions = [];
 
-    public function boot(\DI\Container $container) : void
+    public function boot(\DI\Container $container): void
     {
         if (!config('app.steam_api')) {
             logs()->warning('Steam API is not configured for SteamFriends module');
+
             return;
         }
 
@@ -28,7 +29,7 @@ class SteamFriendsProvider extends ModuleServiceProvider
         $profileTabService->registerTab(new SteamFriendsTab());
     }
 
-    public function register(\DI\Container $container) : void
+    public function register(\DI\Container $container): void
     {
     }
 }
